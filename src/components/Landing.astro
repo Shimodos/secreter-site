@@ -1,0 +1,842 @@
+---
+import { type Lang, useT } from '../i18n';
+import Card from './Card.astro';
+import Guilloche from './Guilloche.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// Rows of "ciphertext" for the encryption tile: the same on every build.
+let seed = 0x5ec2e7e2;
+const byte = () => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return (seed >>> 24).toString(16).padStart(2, '0');
+};
+const hex = Array.from({ length: 7 }, () => Array.from({ length: 8 }, () => byte() + byte()).join(' '));
+
+const strip = Array.from({ length: 4 }, () => 'SECRETER<<DOCUMENTS<<UNDER<<LOCK<<<<<<RECTO<VERSO<<<<<<AES256GCM<<<<<<').join('');
+const stores = [t.hero.play, t.hero.store];
+---
+
+<main>
+  <section class="hero">
+    <Guilloche class="hero__lines" lines={24} waves={3} />
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="micro">{t.hero.eyebrow}</p>
+        <h1>
+          {t.hero.title.map((line, i) => <span class:list={['hero__line', { 'hero__line--accent': i === 2 }]} style={`--i:${i}`}>{line}</span>)}
+        </h1>
+        <p class="hero__lead">{t.hero.lead}</p>
+        <div class="hero__stores">
+          {
+            stores.map((name) => (
+              <div class="store">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>
+                  <small>{t.hero.soon}</small>
+                  {name}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <p class="hero__note">{t.hero.note}</p>
+      </div>
+
+      <div class="hero__stage" data-stage>
+        <div class="flip" data-flip>
+          <div class="flip__inner">
+            <div class="flip__face"><Card side="front" /></div>
+            <div class="flip__face flip__face--back"><Card side="back" /></div>
+          </div>
+        </div>
+        <div class="hero__under">
+          <span class="micro" data-side data-front={t.hero.front} data-back={t.hero.back}>{t.hero.front}</span>
+          <button class="turn" type="button" data-turn aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {t.hero.flip}
+          </button>
+        </div>
+        <p class="hero__specimen">{t.hero.specimen}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip__run"><span>{strip}</span><span>{strip}</span></div>
+  </div>
+
+  <section class="section wrap" id="inside">
+    <div class="section__head">
+      <p class="micro">01 — {t.nav.features}</p>
+      <h2>{t.inside.title}</h2>
+    </div>
+
+    <div class="bento">
+      <article class="tile tile--sides rise">
+        <div class="tile__text">
+          <h3>{t.inside.sides.title}</h3>
+          <p>{t.inside.sides.text}</p>
+        </div>
+        <div class="pair" aria-hidden="true">
+          <div class="pair__one"><Card side="front" /><span class="micro">{t.hero.front}</span></div>
+          <div class="pair__two"><Card side="back" /><span class="micro">{t.hero.back}</span></div>
+        </div>
+      </article>
+
+      <article class="tile tile--offline rise">
+        <div class="zero" aria-hidden="true">{t.inside.offline.stat}</div>
+        <p class="micro">{t.inside.offline.unit}</p>
+        <h3>{t.inside.offline.title}</h3>
+        <p>{t.inside.offline.text}</p>
+      </article>
+
+      <article class="tile tile--crypto rise">
+        <div class="hex" aria-hidden="true">
+          <span class="micro">{t.inside.crypto.label}</span>
+          {hex.map((row) => <code>{row}</code>)}
+        </div>
+        <h3>{t.inside.crypto.title}</h3>
+        <p>{t.inside.crypto.text}</p>
+      </article>
+
+      <article class="tile tile--mark rise">
+        <div class="tile__text">
+          <h3>{t.inside.mark.title}</h3>
+          <p>{t.inside.mark.text}</p>
+          <label class="field">
+            <span class="micro">{t.inside.mark.label}</span>
+            <input type="text" value={t.inside.mark.sample} maxlength="40" autocomplete="off" spellcheck="false" data-mark-input data-locale={t.dateLocale} />
+          </label>
+        </div>
+        <div class="tile__card"><Card side="front" mark={t.inside.mark.sample} /></div>
+      </article>
+
+      <article class="tile tile--third rise">
+        <div class="file" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          <code>Secreter-2026-12-29.rvbackup</code>
+        </div>
+        <h3>{t.inside.backup.title}</h3>
+        <p>{t.inside.backup.text}</p>
+      </article>
+
+      <article class="tile tile--third rise">
+        <div class="number">
+          <code data-number data-hidden="••••••••001" data-shown="SPECIMEN-001">••••••••001</code>
+          <button type="button" data-eye aria-pressed="false" aria-label="SPECIMEN-001">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="12" r="2.8" fill="currentColor" /></svg>
+          </button>
+        </div>
+        <h3>{t.inside.shots.title}</h3>
+        <p>{t.inside.shots.text}</p>
+      </article>
+
+      <article class="tile tile--third rise">
+        <div class="chips" aria-hidden="true">
+          {['EN', 'UK', 'RU', 'ES', 'DE'].map((code) => <span>{code}</span>)}
+        </div>
+        <h3>{t.inside.every.title}</h3>
+        <p>{t.inside.every.text}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="how">
+    <div class="section__head">
+      <p class="micro">02 — {t.nav.how}</p>
+      <h2>{t.how.title}</h2>
+    </div>
+    <ol class="steps">
+      {
+        t.how.steps.map((step, i) => (
+          <li class="rise">
+            <span class="steps__n" aria-hidden="true">
+              0{i + 1}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap" id="limits">
+    <div class="paper rise">
+      <Guilloche class="paper__lines" lines={18} waves={2} />
+      <div class="section__head">
+        <p class="micro">03 — {t.nav.limits}</p>
+        <h2>{t.limits.title}</h2>
+        <p class="paper__lead">{t.limits.lead}</p>
+      </div>
+      <ul class="limits">
+        {
+          t.limits.items.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap faq" id="faq">
+    <div class="section__head">
+      <p class="micro">04 — {t.nav.faq}</p>
+      <h2>{t.faq.title}</h2>
+    </div>
+    <div class="faq__list">
+      {
+        t.faq.items.map((item) => (
+          <details>
+            <summary>
+              {item.q}
+              <span aria-hidden="true" />
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</main>
+
+<script is:inline>
+  (function () {
+    // The card turns over on a tap, on the button, and leans after the pointer.
+    var stage = document.querySelector('[data-stage]');
+    var flip = document.querySelector('[data-flip]');
+    var turn = document.querySelector('[data-turn]');
+    var side = document.querySelector('[data-side]');
+    function toggle() {
+      var turned = flip.toggleAttribute('data-turned');
+      turn.setAttribute('aria-pressed', String(turned));
+      side.textContent = side.getAttribute(turned ? 'data-back' : 'data-front');
+    }
+    flip.addEventListener('click', toggle);
+    turn.addEventListener('click', toggle);
+    if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      stage.addEventListener('pointermove', function (e) {
+        var box = stage.getBoundingClientRect();
+        flip.style.setProperty('--ry', ((e.clientX - box.left) / box.width - 0.5) * 26 + 'deg');
+        flip.style.setProperty('--rx', (0.5 - (e.clientY - box.top) / box.height) * 16 + 'deg');
+      });
+      stage.addEventListener('pointerleave', function () {
+        flip.style.removeProperty('--ry');
+        flip.style.removeProperty('--rx');
+      });
+    }
+
+    // The mark on the copy: the words and today's date, as the app writes them.
+    var input = document.querySelector('[data-mark-input]');
+    var marks = document.querySelectorAll('[data-mark] span');
+    var today = new Date().toLocaleDateString(input.getAttribute('data-locale'), { year: 'numeric', month: 'short', day: 'numeric' });
+    function mark() {
+      var words = input.value.trim();
+      marks.forEach(function (span) {
+        span.textContent = words ? words + ' · ' + today : '';
+      });
+    }
+    input.addEventListener('input', mark);
+    mark();
+
+    // The number is dots until asked for.
+    var number = document.querySelector('[data-number]');
+    var eye = document.querySelector('[data-eye]');
+    eye.addEventListener('click', function () {
+      var shown = eye.getAttribute('aria-pressed') !== 'true';
+      eye.setAttribute('aria-pressed', String(shown));
+      number.textContent = number.getAttribute(shown ? 'data-shown' : 'data-hidden');
+    });
+  })();
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(48px, 8vw, 104px) clamp(56px, 8vw, 110px);
+    background:
+      radial-gradient(60% 55% at 78% 38%, rgb(31 92 74 / 0.55), transparent 70%),
+      radial-gradient(40% 40% at 8% 100%, rgb(31 92 74 / 0.3), transparent 70%);
+  }
+  .hero :global(.hero__lines) {
+    position: absolute;
+    inset: 12% -10% auto -10%;
+    width: 120%;
+    height: 78%;
+    color: rgb(159 214 192 / 0.13);
+    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 75%, transparent);
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(44px, 7vw, 72px);
+    align-items: center;
+  }
+  /* The headline is sized by its own column, so that each of its three lines stays one line. */
+  .hero__copy {
+    container-type: inline-size;
+  }
+  :global(html[lang='en']) .hero h1 {
+    --fit: 16cqw;
+  }
+  .hero h1 {
+    margin-block: 20px 28px;
+    font-size: min(7.4rem, var(--fit, 13.6cqw));
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+  .hero__line {
+    display: block;
+    animation: line 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 0.11s + 0.05s);
+  }
+  .hero__line--accent {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--mint);
+  }
+  @keyframes line {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+  }
+  .hero__lead {
+    max-width: 33em;
+    font-size: clamp(1.05rem, 1.6vw, 1.24rem);
+    color: var(--dim);
+  }
+  .hero__stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+  .store {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 20px 11px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: rgb(159 214 192 / 0.05);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .store svg {
+    width: 26px;
+    height: 26px;
+    color: var(--mint);
+  }
+  .store small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .hero__note {
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--dim);
+  }
+
+  .hero__stage {
+    display: grid;
+    justify-items: center;
+    gap: 26px;
+    padding-block: 12px;
+  }
+  .flip {
+    --rx: 9deg;
+    --ry: -16deg;
+    --turn: 0deg;
+    position: relative;
+    width: min(100%, 470px);
+    perspective: 1500px;
+    cursor: pointer;
+    animation: arrive 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+  }
+  .flip[data-turned] {
+    --turn: 180deg;
+  }
+  .flip::after {
+    content: '';
+    position: absolute;
+    inset: auto 6% -15% 6%;
+    height: 22%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+    filter: blur(10px);
+  }
+  .flip__inner {
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--turn)));
+    transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.2, 1);
+  }
+  .flip__face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow:
+      0 40px 70px -28px rgb(0 0 0 / 0.75),
+      0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .flip__face--back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(50px) rotate(4deg);
+    }
+  }
+  .hero__under {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .turn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px 10px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .turn:hover {
+    transform: scale(1.04);
+  }
+  .turn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.6s;
+  }
+  .turn[aria-pressed='true'] svg {
+    transform: rotate(180deg);
+  }
+  .hero__specimen {
+    font-size: 12.5px;
+    color: rgb(157 176 167 / 0.7);
+  }
+  @media (min-width: 940px) {
+    .hero__grid {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+  }
+
+  /* ---------- The strip of machine-readable text ---------- */
+  .strip {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: rgb(159 214 192 / 0.5);
+  }
+  .strip__run {
+    display: flex;
+    width: max-content;
+    padding-block: 13px;
+    animation: run 90s linear infinite;
+  }
+  @keyframes run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- Bento ---------- */
+  .bento {
+    display: grid;
+    gap: 16px;
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(22px, 3vw, 34px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, var(--ink-3), var(--ink-2) 60%);
+    transition: border-color 0.3s;
+  }
+  .tile:hover {
+    border-color: var(--line-2);
+  }
+  .tile h3 {
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  }
+  .tile p:not(.micro) {
+    color: var(--dim);
+    font-size: 15.5px;
+  }
+  .tile__text {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .tile--sides,
+  .tile--mark {
+    gap: 30px;
+  }
+
+  .pair {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-self: center;
+    width: 100%;
+  }
+  .pair > div {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pair :global(.card) {
+    box-shadow: 0 22px 40px -20px rgb(0 0 0 / 0.7);
+  }
+  .tile--sides:hover .pair__one {
+    transform: rotate(-3deg) translateY(-4px);
+  }
+  .tile--sides:hover .pair__two {
+    transform: rotate(3deg) translateY(-4px);
+  }
+
+  .zero {
+    font-size: clamp(7.5rem, 17vw, 12rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--mint);
+    margin-bottom: 6px;
+  }
+  .tile--offline h3 {
+    margin-top: auto;
+    padding-top: 18px;
+  }
+
+  .hex {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgb(0 0 0 / 0.32);
+    mask-image: linear-gradient(#000 40%, transparent);
+  }
+  .hex .micro {
+    margin-bottom: 6px;
+  }
+  .hex code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: rgb(159 214 192 / 0.7);
+    white-space: nowrap;
+  }
+
+  .field {
+    display: grid;
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .field input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: rgb(0 0 0 / 0.3);
+    font-size: 16px;
+    transition: border-color 0.2s;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--mint);
+  }
+  .tile__card {
+    align-self: center;
+    width: 100%;
+    max-width: 430px;
+    transform: rotate(2deg);
+    filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.5));
+  }
+
+  .file,
+  .number {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgb(0 0 0 / 0.32);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--mint);
+  }
+  .file svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+  .file code,
+  .number code {
+    font-family: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .number {
+    justify-content: space-between;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+  .number button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: -6px -6px -6px 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .number button[aria-pressed='true'] {
+    color: var(--mint);
+    background: rgb(159 214 192 / 0.12);
+  }
+  .number svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chips span {
+    padding: 9px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--mint);
+  }
+
+  @media (min-width: 720px) {
+    .bento {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .tile--sides,
+    .tile--mark {
+      grid-column: span 6;
+      flex-direction: row;
+      align-items: center;
+    }
+    .tile--sides > *,
+    .tile--mark > * {
+      flex: 1;
+      min-width: 0;
+    }
+    .tile--sides .pair {
+      flex: 1.5;
+    }
+    .tile--offline,
+    .tile--crypto {
+      grid-column: span 3;
+    }
+    .tile--third {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 1040px) {
+    .tile--sides {
+      grid-column: span 4;
+    }
+    .tile--offline {
+      grid-column: span 2;
+    }
+    .tile--crypto {
+      grid-column: span 2;
+    }
+    .tile--mark {
+      grid-column: span 4;
+    }
+  }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    display: grid;
+    gap: 34px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-2);
+  }
+  .steps__n {
+    font-size: clamp(4.5rem, 9vw, 7rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--mint);
+    margin-bottom: 10px;
+  }
+  .steps h3 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  .steps p {
+    color: var(--dim);
+  }
+  @media (min-width: 800px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- Limits: one sheet of paper ---------- */
+  .paper {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 6vw, 72px);
+    border-radius: clamp(22px, 3vw, 36px);
+    background: var(--paper);
+    color: var(--paper-ink);
+  }
+  .paper :global(.paper__lines) {
+    position: absolute;
+    inset: auto -20% -22% 30%;
+    width: 90%;
+    height: 60%;
+    color: rgb(31 92 74 / 0.1);
+  }
+  .paper > :not(svg) {
+    position: relative;
+  }
+  .paper .micro {
+    color: var(--green);
+  }
+  .paper__lead {
+    max-width: 34em;
+    font-size: 1.1rem;
+    color: rgb(20 36 29 / 0.72);
+  }
+  .limits {
+    display: grid;
+    gap: 28px 44px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .limits li {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    border-left: 3px solid var(--green);
+  }
+  .limits h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .limits p {
+    color: rgb(20 36 29 / 0.74);
+    font-size: 15.5px;
+  }
+  @media (min-width: 800px) {
+    .limits {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------- Questions ---------- */
+  .faq__list {
+    max-width: 860px;
+    border-top: 1px solid var(--line-2);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line-2);
+  }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-block: 22px;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary span {
+    flex: none;
+    position: relative;
+    width: 18px;
+    height: 18px;
+  }
+  .faq summary span::before,
+  .faq summary span::after {
+    content: '';
+    position: absolute;
+    inset: 8px 0;
+    background: var(--mint);
+    transition: transform 0.3s;
+  }
+  .faq summary span::after {
+    transform: rotate(90deg);
+  }
+  .faq details[open] summary span::after {
+    transform: none;
+  }
+  .faq details p {
+    max-width: 44em;
+    padding-bottom: 24px;
+    color: var(--dim);
+  }
+</style>

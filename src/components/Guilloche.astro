@@ -1,0 +1,28 @@
+---
+// The woven lines of security printing: a band of sine waves that drift apart and meet again.
+// Drawn at build time; takes its colour from `currentColor`.
+interface Props {
+  lines?: number;
+  /** How many waves fit across. */
+  waves?: number;
+  class?: string;
+}
+const { lines = 16, waves = 2.5, class: className } = Astro.props;
+const W = 600;
+const H = 240;
+const paths = Array.from({ length: lines }, (_, k) => {
+  const phase = (k / lines) * Math.PI * 2;
+  let d = '';
+  for (let x = 0; x <= W; x += 6) {
+    const t = (x / W) * Math.PI * 2 * waves;
+    // Two waves of different length, so the band breathes instead of repeating.
+    const y = H / 2 + Math.sin(t + phase) * 62 * Math.sin(t / 3.1 + 0.6) + Math.sin(t * 0.5 + phase * 2) * 26;
+    d += `${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
+  }
+  return d;
+});
+---
+
+<svg class={className} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" fill="none" aria-hidden="true">
+  {paths.map((d) => <path d={d} stroke="currentColor" stroke-width="0.7" vector-effect="non-scaling-stroke" />)}
+</svg>

@@ -1,0 +1,150 @@
+/* Secreter: security paper at night. Deep green ink, mint lines, one sheet of cream paper. */
+
+:root {
+  --ink: #0a110f;
+  --ink-2: #0f1a16;
+  --ink-3: #15231e;
+  --line: rgb(159 214 192 / 0.14);
+  --line-2: rgb(159 214 192 / 0.28);
+  --green: #1f5c4a;
+  --mint: #9fd6c0;
+  --text: #e9f1ec;
+  --dim: #9db0a7;
+  --paper: #efeadc;
+  --paper-ink: #14241d;
+  --amber: #e9b872;
+
+  --sans: 'Geologica Variable', system-ui, sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+  --wrap: 1180px;
+  --pad: clamp(20px, 4vw, 40px);
+  --radius: 22px;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--pad), var(--wrap));
+  margin-inline: auto;
+}
+
+/* Small labels set like the fine print of a document. */
+.micro {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.section {
+  padding-block: clamp(72px, 11vw, 140px);
+}
+
+.section__head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.section__head h2 {
+  font-size: clamp(2.3rem, 6vw, 4.6rem);
+}
+
+/* Things come up as they enter the screen; only where the browser can do it without a script. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(46px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

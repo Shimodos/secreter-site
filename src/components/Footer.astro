@@ -1,0 +1,53 @@
+---
+import { type Lang, pathFor, useT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p class="footer__big">{t.footer.line}</p>
+    <div class="footer__small">
+      <span>© 2026 {t.footer.rights}</span>
+      <a href={pathFor(lang, 'privacy')}>{t.nav.privacy}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(48px, 8vw, 96px) 36px;
+    background: var(--ink-2);
+  }
+  .footer__row {
+    display: grid;
+    gap: 44px;
+  }
+  .footer__big {
+    max-width: 14em;
+    font-size: clamp(2rem, 6vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .footer__small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+  .footer__small a {
+    color: var(--mint);
+    text-underline-offset: 4px;
+  }
+</style>
