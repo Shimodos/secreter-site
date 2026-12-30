@@ -1,0 +1,193 @@
+---
+// The list of documents, drawn twice: as a blueprint (`wire`) and as the finished screen.
+// It is a drawing of the app, not a screenshot of it.
+import { type Lang, useT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  wire?: boolean;
+}
+const { lang, wire = false } = Astro.props;
+const t = useT(lang);
+const numbers = ['••••••001', '••••••284', '••••••930'];
+---
+
+<div class:list={['phone', { 'phone--wire': wire }]} aria-hidden="true">
+  <div class="phone__body"><div class="phone__screen">
+    <div class="phone__bar"><span>9:41</span><i></i></div>
+    <div class="phone__title">
+      <b>{t.build.heading}</b>
+      <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </div>
+    <ul class="phone__list">
+      {
+        t.build.docs.map((name, i) => (
+          <li>
+            <span class="phone__cover" style={`--h:${[158, 245, 205][i]}`} />
+            <span class="phone__text">
+              <b>{name}</b>
+              <small>
+                {t.build.sides} · {numbers[i]}
+              </small>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="phone__scan">{t.build.scan}</div>
+  </div></div>
+</div>
+
+<style is:global>
+  .phone {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 9 / 18.6;
+    height: 100%;
+    font-family: var(--sans);
+    color: var(--text);
+    text-align: left;
+  }
+  /* The sizes inside follow the width of the phone, so the body is a box of its own. */
+  .phone__body {
+    height: 100%;
+    padding: 2.6cqw;
+    border-radius: 15cqw;
+    background: #0b0d16;
+    box-shadow:
+      inset 0 0 0 1px rgb(214 214 255 / 0.3),
+      0 0 0 1px #000,
+      0 40px 90px -30px rgb(90 85 255 / 0.55);
+  }
+  .phone__screen {
+    display: flex;
+    flex-direction: column;
+    gap: 4.4cqw;
+    height: 100%;
+    padding: 5cqw 5.5cqw 6cqw;
+    overflow: hidden;
+    border-radius: 12.6cqw;
+    background:
+      radial-gradient(90% 40% at 50% 0%, rgb(90 85 255 / 0.28), transparent 70%),
+      #06070c;
+  }
+  .phone__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 4cqw;
+    font-size: 4.4cqw;
+    font-weight: 500;
+  }
+  .phone__bar i {
+    width: 26cqw;
+    height: 7.4cqw;
+    margin-right: 22cqw;
+    border-radius: 99px;
+    background: #000;
+  }
+  .phone__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4cqw;
+  }
+  .phone__title b {
+    font-size: 9cqw;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .phone__title svg {
+    width: 7.5cqw;
+    height: 7.5cqw;
+    color: var(--mint);
+  }
+  .phone__list {
+    display: grid;
+    gap: 3cqw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .phone__list li {
+    display: flex;
+    align-items: center;
+    gap: 4cqw;
+    padding: 3.4cqw;
+    border-radius: 5.5cqw;
+    background: rgb(170 178 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(170 178 255 / 0.1);
+  }
+  .phone__cover {
+    flex: none;
+    width: 25cqw;
+    aspect-ratio: 85.6 / 54;
+    border-radius: 2cqw;
+    background:
+      radial-gradient(70% 90% at 85% 10%, hsl(var(--h) 80% 70% / 0.75), transparent 70%),
+      linear-gradient(140deg, #1a1f33, #0a0c14);
+    box-shadow: inset 0 0 0 1px rgb(214 214 255 / 0.18);
+  }
+  .phone__text {
+    display: grid;
+    gap: 1cqw;
+    min-width: 0;
+  }
+  .phone__text b {
+    font-size: 4.9cqw;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .phone__text small {
+    font-family: var(--mono);
+    font-size: 3cqw;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .phone__scan {
+    margin-top: auto;
+    padding: 4.6cqw;
+    border-radius: 99px;
+    background: #fff;
+    color: #05060b;
+    font-size: 4.8cqw;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  /* The blueprint: the same boxes, only their outlines. */
+  .phone--wire {
+    --w: rgb(170 178 255 / 0.5);
+    color: transparent;
+  }
+  .phone--wire .phone__body {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--w);
+  }
+  .phone--wire .phone__screen {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--w);
+  }
+  .phone--wire .phone__bar i,
+  .phone--wire .phone__list li,
+  .phone--wire .phone__cover,
+  .phone--wire .phone__scan {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--w);
+    color: transparent;
+  }
+  .phone--wire .phone__cover {
+    background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--w) 50%, transparent calc(50% + 0.5px));
+  }
+  .phone--wire .phone__title svg {
+    color: var(--w);
+  }
+  .phone--wire b,
+  .phone--wire small,
+  .phone--wire .phone__bar span {
+    width: fit-content;
+    border-radius: 1cqw;
+    box-shadow: inset 0 0 0 1px var(--w);
+    color: transparent;
+  }
+</style>

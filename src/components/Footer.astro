@@ -31,10 +31,15 @@ const t = useT(lang);
   .footer__big {
     max-width: 14em;
     font-size: clamp(2rem, 6vw, 4.2rem);
-    font-weight: 600;
-    line-height: 1.02;
+    font-weight: 400;
+    line-height: 1.05;
     letter-spacing: -0.04em;
     text-wrap: balance;
+    background: linear-gradient(90deg, #fff 0 30%, var(--glow-2) 45%, var(--mint) 50%, var(--glow-2) 55%, #fff 70% 100%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: slide-x 8s linear infinite;
   }
   .footer__small {
     display: flex;

@@ -39,6 +39,27 @@ const en = {
     front: 'Front',
     back: 'Back',
     specimen: 'A drawn specimen, not a real document',
+    cta: 'See how it is built',
+    stats: [
+      { n: '0', l: 'bytes sent' },
+      { n: '256', l: 'bit key, AES-GCM' },
+      { n: '2', l: 'sides, one document' },
+    ],
+  },
+
+  build: {
+    title: 'Built to keep things in',
+    lead: 'Scroll: the drawing turns into the app.',
+    heading: 'Documents',
+    docs: ['ID card', 'Passport', 'Driving licence'],
+    sides: '2 sides',
+    scan: 'Scan a document',
+    notes: [
+      { tag: 'Key', text: 'Held by the secure hardware of the phone' },
+      { tag: 'Files', text: 'AES-256-GCM, each one apart' },
+      { tag: 'Network', text: 'No permission to use it' },
+      { tag: 'Screen', text: 'Numbers hidden, screenshots blocked' },
+    ],
   },
 
   inside: {
@@ -156,6 +177,27 @@ const uk: Texts = {
     front: 'Лице',
     back: 'Зворот',
     specimen: 'Намальований зразок, не справжній документ',
+    cta: 'Як це влаштовано',
+    stats: [
+      { n: '0', l: 'байтів надіслано' },
+      { n: '256', l: 'біт — ключ AES-GCM' },
+      { n: '2', l: 'боки, один документ' },
+    ],
+  },
+
+  build: {
+    title: 'Зроблено, щоб нічого не виходило назовні',
+    lead: 'Гортайте: креслення стає застосунком.',
+    heading: 'Документи',
+    docs: ['ID-картка', 'Паспорт', 'Водійське посвідчення'],
+    sides: '2 боки',
+    scan: 'Сканувати документ',
+    notes: [
+      { tag: 'Ключ', text: 'Зберігає захищене залізо телефона' },
+      { tag: 'Файли', text: 'AES-256-GCM, кожен окремо' },
+      { tag: 'Мережа', text: 'Немає дозволу нею користуватися' },
+      { tag: 'Екран', text: 'Номери приховано, знімки заблоковано' },
+    ],
   },
 
   inside: {
@@ -271,6 +313,27 @@ const ru: Texts = {
     front: 'Лицо',
     back: 'Оборот',
     specimen: 'Нарисованный образец, не настоящий документ',
+    cta: 'Как это устроено',
+    stats: [
+      { n: '0', l: 'байт отправлено' },
+      { n: '256', l: 'бит — ключ AES-GCM' },
+      { n: '2', l: 'стороны, один документ' },
+    ],
+  },
+
+  build: {
+    title: 'Сделано, чтобы ничего не выходило наружу',
+    lead: 'Листайте: чертёж становится приложением.',
+    heading: 'Документы',
+    docs: ['ID-карта', 'Паспорт', 'Водительские права'],
+    sides: '2 стороны',
+    scan: 'Сканировать документ',
+    notes: [
+      { tag: 'Ключ', text: 'Хранит защищённое железо телефона' },
+      { tag: 'Файлы', text: 'AES-256-GCM, каждый отдельно' },
+      { tag: 'Сеть', text: 'Нет разрешения ею пользоваться' },
+      { tag: 'Экран', text: 'Номера скрыты, снимки заблокированы' },
+    ],
   },
 
   inside: {

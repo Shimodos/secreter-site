@@ -1,25 +1,24 @@
-/* Secreter: security paper at night. Deep green ink, mint lines, one sheet of cream paper. */
+/* Secreter: night sky over a lit horizon. Near-black, one indigo light, mint for the fine print. */
 
 :root {
-  --ink: #0a110f;
-  --ink-2: #0f1a16;
-  --ink-3: #15231e;
-  --line: rgb(159 214 192 / 0.14);
-  --line-2: rgb(159 214 192 / 0.28);
-  --green: #1f5c4a;
-  --mint: #9fd6c0;
-  --text: #e9f1ec;
-  --dim: #9db0a7;
-  --paper: #efeadc;
-  --paper-ink: #14241d;
-  --amber: #e9b872;
+  --ink: #05060b;
+  --ink-2: #090b14;
+  --ink-3: #10131f;
+  --line: rgb(170 178 255 / 0.1);
+  --line-2: rgb(170 178 255 / 0.22);
+  --glow: #5a55ff;
+  --glow-2: #8f8cff;
+  --glow-3: #d6d6ff;
+  --mint: #8ef0cf;
+  --text: #f2f3f8;
+  --dim: #8e94a8;
 
   --sans: 'Geologica Variable', system-ui, sans-serif;
   --mono: 'Martian Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
 
   --wrap: 1180px;
   --pad: clamp(20px, 4vw, 40px);
-  --radius: 22px;
+  --radius: 24px;
 
   color-scheme: dark;
 }
@@ -45,7 +44,7 @@ body {
   font-weight: 300;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -58,9 +57,9 @@ p {
 h1,
 h2,
 h3 {
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -75,14 +74,14 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--glow-2);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: var(--mint);
-  color: var(--ink);
+  background: var(--glow);
+  color: #fff;
 }
 
 .wrap {
@@ -93,25 +92,68 @@ input {
 /* Small labels set like the fine print of a document. */
 .micro {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mint);
 }
 
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgb(170 178 255 / 0.04);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.pill--solid {
+  border-color: #fff;
+  background: #fff;
+  color: #05060b;
+}
+a.pill:hover,
+button.pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--glow-2);
+  box-shadow: 0 10px 34px -10px var(--glow);
+}
+
 .section {
-  padding-block: clamp(72px, 11vw, 140px);
+  padding-block: clamp(72px, 10vw, 136px);
 }
 
 .section__head {
   display: grid;
-  gap: 18px;
+  gap: 16px;
+  justify-items: center;
   margin-bottom: clamp(36px, 5vw, 64px);
+  text-align: center;
 }
 
 .section__head h2 {
-  font-size: clamp(2.3rem, 6vw, 4.6rem);
+  max-width: 18em;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+}
+
+/* Anything with data-tilt leans a little after the pointer; its children marked with --d shift by their depth. */
+[data-tilt] {
+  --mx: 0;
+  --my: 0;
+}
+[data-tilt] [style*='--d'] {
+  translate: calc(var(--mx) * var(--d)) calc(var(--my) * var(--d));
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Things come up as they enter the screen; only where the browser can do it without a script. */
@@ -120,7 +162,7 @@ input {
     .rise {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: entry 0% entry 50%;
     }
   }
 }
@@ -128,7 +170,7 @@ input {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(46px) scale(0.975);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
@@ -136,15 +178,34 @@ input {
   }
 }
 
+/* ---------- Light that is never still ---------- */
+/* For the soft-edged lights: they are blurred, and the blur must survive the breathing. */
+@keyframes breathe {
+  0%,
+  100% {
+    filter: blur(3px) brightness(1) hue-rotate(0deg);
+  }
+  50% {
+    filter: blur(3px) brightness(1.4) hue-rotate(-16deg);
+  }
+}
+
+/* A gradient twice the size of its box, sliding through it. */
+@keyframes slide {
+  to {
+    background-position: 0 -200%;
+  }
+}
+@keyframes slide-x {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Where the system asks for less motion, things that travel or zoom by themselves stay put
+   (see the components); light and colour keep changing, and the pointer and scrolling keep working. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
