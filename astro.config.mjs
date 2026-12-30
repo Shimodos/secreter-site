@@ -1,8 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Meant for the root of its own domain, so there is no `base`.
+// Project page on GitHub Pages: https://shimodos.github.io/secreter-site
+// For the domain secreter.app later: set `site` to it and remove `base`.
 export default defineConfig({
-  site: 'https://secreter.app',
+  site: 'https://shimodos.github.io',
+  base: '/secreter-site',
   compressHTML: true,
 });

@@ -3,7 +3,7 @@ import '@fontsource-variable/geologica';
 import '@fontsource-variable/martian-mono';
 import '../styles/global.css';
 
-import { type Lang, type Page, LANGS, pathFor, useT } from '../i18n';
+import { type Lang, type Page, BASE, LANGS, pathFor, useT } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -16,7 +16,7 @@ interface Props {
 const { lang, page, title, description } = Astro.props;
 const t = useT(lang);
 const url = (l: Lang) => new URL(pathFor(l, page), Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL(`${BASE}/og.png`, Astro.site).href;
 const others = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, pathFor(l, page)]));
 ---
 
@@ -30,7 +30,7 @@ const others = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l,
     <link rel="canonical" href={url(lang)} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
     <link rel="alternate" hreflang="x-default" href={url('en')} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${BASE}/favicon.svg`} />
     <meta name="theme-color" content="#05060b" />
 
     <meta property="og:type" content="website" />

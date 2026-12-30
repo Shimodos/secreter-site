@@ -6,9 +6,12 @@ export type Page = '' | 'privacy';
 
 export const LANGS: Lang[] = ['en', 'uk', 'ru'];
 
+/** Where the site is served from: empty at the root of a domain, `/secreter-site` on GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 /** Path of a page in a language: English lives at the root, the others under /uk and /ru. */
 export function pathFor(lang: Lang, page: Page): string {
-  const prefix = lang === 'en' ? '' : `/${lang}`;
+  const prefix = BASE + (lang === 'en' ? '' : `/${lang}`);
   return page ? `${prefix}/${page}/` : `${prefix}/`;
 }
 
