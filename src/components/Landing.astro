@@ -619,13 +619,19 @@ const notes = t.build.notes.map((note, i) => ({ ...note, i }));
   }
   .build__beam {
     position: absolute;
-    inset: 0 -16% auto;
+    inset: 0 -3% auto;
     height: 2px;
+    margin-top: -1px;
     border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--glow-3) 20%, #fff 50%, var(--glow-3) 80%, transparent);
-    box-shadow:
-      0 0 18px 3px var(--glow-2),
-      0 0 60px 12px var(--glow);
+    background: linear-gradient(90deg, transparent, var(--glow-3) 22%, #fff 50%, var(--glow-3) 78%, transparent);
+  }
+  /* Its glow is an ellipse that fades to every side: a shadow of the line would be a straight band. */
+  .build__beam::before {
+    content: '';
+    position: absolute;
+    inset: -34px 4%;
+    background: radial-gradient(50% 50% at 50% 50%, rgb(143 140 255 / 0.6), rgb(90 85 255 / 0.22) 45%, transparent 72%);
+    pointer-events: none;
   }
   .build__notes {
     display: grid;
@@ -742,11 +748,16 @@ const notes = t.build.notes.map((note, i) => ({ ...note, i }));
       scale: 1.5;
     }
   }
+  /* The screen is cut exactly at the beam all the way down, and to its own outline: the glow around
+     the phone would be cut into a straight band. That glow comes last, when the beam has gone. */
   @keyframes develop {
-    from {
-      clip-path: inset(-120px -120px 100% -120px);
+    0% {
+      clip-path: inset(0 0 100% 0);
     }
-    to {
+    96% {
+      clip-path: inset(0 0 0% 0);
+    }
+    100% {
       clip-path: inset(-120px);
     }
   }
@@ -756,8 +767,12 @@ const notes = t.build.notes.map((note, i) => ({ ...note, i }));
       opacity: 0;
     }
     6%,
-    94% {
+    90% {
       opacity: 1;
+    }
+    96% {
+      top: 100%;
+      opacity: 0;
     }
     100% {
       top: 100%;
