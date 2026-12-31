@@ -619,18 +619,23 @@ const notes = t.build.notes.map((note, i) => ({ ...note, i }));
   }
   .build__beam {
     position: absolute;
-    inset: 0 -3% auto;
+    inset: 0 -16% auto;
     height: 2px;
     margin-top: -1px;
     border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--glow-3) 22%, #fff 50%, var(--glow-3) 78%, transparent);
+    background: linear-gradient(90deg, transparent, var(--glow-3) 20%, #fff 50%, var(--glow-3) 80%, transparent);
+    box-shadow:
+      0 0 18px 3px var(--glow-2),
+      0 0 60px 12px var(--glow);
   }
-  /* Its glow is an ellipse that fades to every side: a shadow of the line would be a straight band. */
+  /* Light that fades away upwards and downwards from the line, so the edge where the screen is
+     cut has no hard border under it. It thins out towards the ends of the beam too. */
   .build__beam::before {
     content: '';
     position: absolute;
-    inset: -34px 4%;
-    background: radial-gradient(50% 50% at 50% 50%, rgb(143 140 255 / 0.6), rgb(90 85 255 / 0.22) 45%, transparent 72%);
+    inset: -70px 0;
+    background: linear-gradient(180deg, transparent, rgb(90 85 255 / 0.34) 42%, rgb(143 140 255 / 0.5) 50%, rgb(90 85 255 / 0.34) 58%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
     pointer-events: none;
   }
   .build__notes {
@@ -748,14 +753,14 @@ const notes = t.build.notes.map((note, i) => ({ ...note, i }));
       scale: 1.5;
     }
   }
-  /* The screen is cut exactly at the beam all the way down, and to its own outline: the glow around
-     the phone would be cut into a straight band. That glow comes last, when the beam has gone. */
+  /* The screen is cut exactly at the beam all the way down (it used to run ahead of the beam, which
+     left a hard edge under it); the light of the beam lies over the cut. The glow under the phone comes last. */
   @keyframes develop {
     0% {
-      clip-path: inset(0 0 100% 0);
+      clip-path: inset(-120px -120px 100% -120px);
     }
     96% {
-      clip-path: inset(0 0 0% 0);
+      clip-path: inset(-120px -120px 0% -120px);
     }
     100% {
       clip-path: inset(-120px);
