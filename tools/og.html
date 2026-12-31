@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- The picture shown when the site is shared: 1200 x 630. tools/make_og.ps1 has Edge draw this
+     page into public/og.png. It repeats the look of the main screen of the site by hand: the
+     colours of styles/global.css, the card of components/Card.astro. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Geologica;
+        src: url('../node_modules/@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Martian Mono';
+        src: url('../node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        /* The far haze of the horizon is a gradient: a shadow this wide is cut off by the browser. */
+        background:
+          radial-gradient(75% 62% at 50% 84%, rgb(90 85 255 / 0.34), transparent 100%),
+          #05060b;
+        color: #f2f3f8;
+        font-family: Geologica, sans-serif;
+        font-weight: 300;
+      }
+      .sky {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(rgb(170 178 255 / 0.22) 1px, transparent 1.4px) 0 0 / 30px 30px;
+        mask-image: radial-gradient(70% 70% at 40% 30%, #000, transparent);
+      }
+      /* The lit horizon: the upper edge of a dark disc. */
+      .horizon {
+        position: absolute;
+        left: 50%;
+        top: 470px;
+        width: 2400px;
+        height: 1000px;
+        translate: -50% 0;
+        border-radius: 50%;
+        background:
+          radial-gradient(60% 34% at 50% 0%, rgb(90 85 255 / 0.5), transparent 75%),
+          #05060b;
+        box-shadow:
+          0 -10px 44px 4px rgb(143 140 255 / 0.65),
+          0 -36px 120px 20px rgb(90 85 255 / 0.55);
+      }
+      .copy {
+        position: absolute;
+        left: 72px;
+        top: 70px;
+        width: 560px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 52px;
+        height: 52px;
+      }
+      h1 {
+        margin-top: 46px;
+        font-size: 68px;
+        font-weight: 400;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+      }
+      h1 span {
+        background: linear-gradient(90deg, #d6d6ff, #8f8cff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      p {
+        margin-top: 24px;
+        max-width: 470px;
+        font-size: 23px;
+        line-height: 1.45;
+        color: #a2a8bc;
+      }
+
+      .card {
+        position: absolute;
+        left: 660px;
+        top: 150px;
+        width: 480px;
+        height: 303px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: linear-gradient(140deg, #141826 0%, #0a0c14 55%, #06070c 100%);
+        box-shadow:
+          inset 0 0 0 1px rgb(214 214 255 / 0.16),
+          inset 0 1px 0 0 rgb(255 255 255 / 0.22),
+          0 50px 80px -30px #000,
+          0 0 90px -10px rgb(90 85 255 / 0.6);
+        font-family: 'Martian Mono', monospace;
+        transform: perspective(1400px) rotateX(7deg) rotateY(-11deg) rotate(1.5deg);
+      }
+      .card > * {
+        position: absolute;
+      }
+      .light {
+        inset: -12%;
+        background:
+          radial-gradient(52% 70% at 82% 18%, rgb(142 240 207 / 0.34), transparent 70%),
+          radial-gradient(60% 80% at 8% 100%, rgb(90 85 255 / 0.5), transparent 70%);
+      }
+      .lines {
+        inset: -12% -8%;
+        width: 116%;
+        height: 124%;
+        mask-image: radial-gradient(70% 90% at 70% 35%, #000 20%, transparent 85%);
+      }
+      .head {
+        left: 26px;
+        top: 23px;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        color: rgb(233 236 246 / 0.7);
+      }
+      .head b {
+        font-weight: 600;
+        color: #8ef0cf;
+      }
+      .photo {
+        left: 26px;
+        top: 73px;
+        width: 120px;
+        height: 150px;
+        border-radius: 6px;
+        background: rgb(255 255 255 / 0.05);
+        box-shadow: inset 0 0 0 1px rgb(214 214 255 / 0.14);
+        overflow: hidden;
+      }
+      .photo svg {
+        width: 100%;
+        height: 100%;
+        fill: #dfe6f5;
+        mask-image: repeating-linear-gradient(172deg, #000 0 2px, transparent 2px 3.8px);
+      }
+      dl {
+        left: 178px;
+        top: 76px;
+        display: grid;
+        gap: 12px;
+      }
+      dt {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgb(233 236 246 / 0.5);
+      }
+      dd {
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+      .seal {
+        right: 22px;
+        bottom: 21px;
+        width: 100px;
+        height: 100px;
+        color: #8ef0cf;
+        opacity: 0.75;
+        filter: drop-shadow(0 0 7px rgb(142 240 207 / 0.6));
+      }
+      .sheen {
+        inset: 0;
+        background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.16) 47%, rgb(170 178 255 / 0.1) 53%, transparent 68%);
+        mix-blend-mode: screen;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky"></div>
+    <div class="horizon"></div>
+    <div class="copy">
+      <div class="brand"><img src="../public/favicon.svg" alt="" />Secreter</div>
+      <h1>Both sides.<br />One vault.<br /><span>No cloud.</span></h1>
+      <p>An encrypted scanner for your documents, front and back. For Android and iPhone.</p>
+    </div>
+    <div class="card">
+      <div class="light"></div>
+      <svg class="lines" id="lines" viewBox="0 0 600 240" preserveAspectRatio="none" fill="none"></svg>
+      <div class="head"><b>UTOPIA</b> SPECIMEN CARD</div>
+      <div class="photo">
+        <svg viewBox="0 0 40 50"><circle cx="20" cy="18" r="9" /><path d="M3 50c0-11 7.5-18 17-18s17 7 17 18z" /></svg>
+      </div>
+      <dl>
+        <div><dt>Name</dt><dd>SAMPLE PERSON</dd></div>
+        <div><dt>Number</dt><dd>SPECIMEN-001</dd></div>
+        <div><dt>Valid until</dt><dd>20.05.2031</dd></div>
+      </dl>
+      <svg class="seal" id="seal" viewBox="-50 -50 100 100" fill="none"></svg>
+      <div class="sheen"></div>
+    </div>
+    <script>
+      // The woven lines and the rosette, by the same sums as components/Guilloche.astro and Card.astro.
+      var ns = 'http://www.w3.org/2000/svg';
+      var lines = document.getElementById('lines');
+      for (var k = 0; k < 22; k++) {
+        var phase = (k / 22) * Math.PI * 2;
+        var d = '';
+        for (var x = 0; x <= 600; x += 6) {
+          var t = (x / 600) * Math.PI * 2 * 1.4;
+          var y = 120 + Math.sin(t + phase) * 62 * Math.sin(t / 3.1 + 0.6) + Math.sin(t * 0.5 + phase * 2) * 26;
+          d += (x === 0 ? 'M' : 'L') + x + ' ' + y.toFixed(1);
+        }
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('stroke', 'rgb(170 255 226 / 0.42)');
+        path.setAttribute('stroke-width', '0.7');
+        path.setAttribute('vector-effect', 'non-scaling-stroke');
+        lines.appendChild(path);
+      }
+      var seal = document.getElementById('seal');
+      for (var a = 0; a < 180; a += 10) {
+        var petal = document.createElementNS(ns, 'ellipse');
+        petal.setAttribute('rx', '46');
+        petal.setAttribute('ry', '17');
+        petal.setAttribute('transform', 'rotate(' + a + ')');
+        petal.setAttribute('stroke', 'currentColor');
+        petal.setAttribute('stroke-width', '0.6');
+        seal.appendChild(petal);
+      }
+    </script>
+  </body>
+</html>
